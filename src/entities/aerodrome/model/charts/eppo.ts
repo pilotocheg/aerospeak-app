@@ -223,5 +223,22 @@ export const eppoChart: AerodromeChartData = {
       y: -256,
       heading: 287,
     },
+    // Lined up: on the centerline 30 m inside each runway end of the OSM centerline, unverified.
+    'lined up runway 10': {
+      x: -1688,
+      y: -825,
+      heading: 107,
+    },
+    'lined up runway 28': {
+      x: 510,
+      y: -134,
+      heading: 287,
+    },
+    // After vacating: on Bravo, south of the runway (Bravo is the exit for both runways).
+    'taxiway bravo': {
+      x: -185,
+      y: -215,
+      heading: 197,
+    },
   },
 }

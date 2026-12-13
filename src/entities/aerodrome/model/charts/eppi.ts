@@ -74,5 +74,16 @@ export const eppiChart: AerodromeChartData = {
       y: -1242,
       heading: 304,
     },
+    // Lined up: on the centerline 30 m inside each runway end of the OSM centerline, unverified.
+    'lined up runway 03': {
+      x: -641,
+      y: 517,
+      heading: 35,
+    },
+    'lined up runway 21': {
+      x: 608,
+      y: -1256,
+      heading: 215,
+    },
   },
 }

@@ -260,6 +260,15 @@ export interface components {
             /** @enum {string} */
             direction: "inbound" | "outbound";
         };
+        GroundVisualDto: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "ground";
+            /** @description Where the aircraft is on the aerodrome chart, worded like the briefing "Position", e.g. "Lined up runway 28" */
+            position: string;
+        };
         RequiredElementDto: {
             id: string;
             label: string;
@@ -285,8 +294,8 @@ export interface components {
             requiredElements: components["schemas"]["RequiredElementDto"][];
             criticalElements?: string[];
             phraseologyReferenceId?: string;
-            /** @description UI metadata, does not affect scoring. Without it the practice screen shows the aerodrome ground chart. */
-            visual?: components["schemas"]["TextVisualDto"] | components["schemas"]["PatternVisualDto"] | components["schemas"]["AirspaceVisualDto"];
+            /** @description UI metadata, does not affect scoring. Without it the practice screen shows the aerodrome ground chart at the briefing Position. */
+            visual?: components["schemas"]["TextVisualDto"] | components["schemas"]["PatternVisualDto"] | components["schemas"]["AirspaceVisualDto"] | components["schemas"]["GroundVisualDto"];
         };
         ScenarioDto: {
             id: string;
