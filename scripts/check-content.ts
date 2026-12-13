@@ -33,7 +33,7 @@ let stepCount = 0
 const usedAudio = new Set<string>()
 for (const scenario of variants) {
   const name = scenario.variant ? `${scenario.id} [${scenario.variant}]` : scenario.id
-  const chart = getAerodromeChart(scenario.briefing?.find(({ label }) => label === 'Airport')?.value)
+  const chart = getAerodromeChart(scenario.briefing?.find(({ label }) => label.toLowerCase() === 'airport')?.value)
   for (const step of scenario.steps) {
     stepCount += 1
     const { visual } = step
