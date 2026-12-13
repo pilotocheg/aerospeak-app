@@ -190,7 +190,7 @@ export const eppoChart: AerodromeChartData = {
     'holding point runway 28': {
       x: 557,
       y: -14,
-      heading: 340,
+      heading: 17,
     },
     // Runway 10 spots are placed by hand from the OSM geometry (taxiway D2 at the threshold), unverified.
     'taxiway delta 2': {
@@ -201,7 +201,7 @@ export const eppoChart: AerodromeChartData = {
     'holding point runway 10': {
       x: -1765,
       y: -765,
-      heading: 20,
+      heading: 17,
     },
     'final runway 10': {
       x: -2050,

@@ -67,12 +67,12 @@ export const eppiChart: AerodromeChartData = {
     'holding point runway 03': {
       x: -660,
       y: 720,
-      heading: 345,
+      heading: 305,
     },
     'holding point runway 21': {
       x: 790,
       y: -1242,
-      heading: 304,
+      heading: 305,
     },
     // Lined up: on the centerline 30 m inside each runway end of the OSM centerline, unverified.
     'lined up runway 03': {
