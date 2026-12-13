@@ -85,11 +85,17 @@ export const eppiChart: AerodromeChartData = {
       y: 270,
       heading: 0,
     },
-    // On Bravo, east of the runway 03 threshold, unverified.
+    // At the end of Delta, on the stub that meets the runway 03 threshold head-on: facing the threshold, unverified.
     'holding point runway 03': {
-      x: -560,
-      y: 530,
-      heading: 305,
+      x: -663,
+      y: 720,
+      heading: 347,
+    },
+    // On Charlie east of the runway (Charlie crosses the middle of it), facing the runway, unverified.
+    'holding point charlie': {
+      x: -181,
+      y: 72,
+      heading: 304,
     },
     'holding point runway 21': {
       x: 790,
