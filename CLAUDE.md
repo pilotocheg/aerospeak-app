@@ -68,6 +68,8 @@ aircraft over the aerodrome, for positions off it), `{ kind: 'pattern', side, po
 from the briefing position, e.g. `Lined up runway 28`: a spot in `src/entities/aerodrome/model/charts/`,
 checked by `content:check`). Without `visual` the aircraft is on the ground at the briefing
 `Position`. En route charts are not drawn yet.
+Ground charts and circuit diagrams show a wind sock for the briefing `Wind` (none at 1 kt or less,
+full length from 10 kt); each aerodrome chart places it with `windSock`, clear of the runway.
 
 Imports go only downward: `pages → widgets → features → entities → shared`.
 

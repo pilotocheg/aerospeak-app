@@ -20,6 +20,8 @@ export type AerodromeChartData = {
   buildings: string[]
   /** Keyed by the lower-case "Position" briefing value. */
   spots: Record<string, ChartSpot>
+  /** Where the wind sock stands, placed by hand beside the runway. */
+  windSock?: { x: number; y: number }
 }
 
 /** VFR reporting point on an airspace chart, in metres from the ARP. */
