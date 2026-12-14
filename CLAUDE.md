@@ -68,6 +68,8 @@ aircraft over the aerodrome, for positions off it), `{ kind: 'pattern', side, po
 from the briefing position, e.g. `Lined up runway 28`: a spot in `src/entities/aerodrome/model/charts/`,
 checked by `content:check`). Without `visual` the aircraft is on the ground at the briefing
 `Position`. En route charts are not drawn yet.
+Ground charts and circuit diagrams show a wind sock for the briefing `Wind` (none at 1 kt or less,
+full length from 10 kt); each aerodrome chart places it with `windSock`, clear of the runway.
 
 Imports go only downward: `pages → widgets → features → entities → shared`.
 
@@ -120,16 +122,16 @@ the folder holds MIT-licensed skills copied from the `lattice` and `audit-suite`
 sources and licenses in `.claude/skills/THIRD_PARTY_SKILLS.md`). `simplify` and `code-review` are
 built into Claude Code.
 
-| When | Skills |
-| --- | --- |
-| Writing or changing code in `src/` | `code-quality`, `clean-code`, `vercel-react-best-practices` |
-| Refactoring existing code | `refactor-safely`, then `code-quality` |
-| Designing a new feature or slice | `architecture` (FSD placement, data flow) |
-| Writing tests | `test-quality` |
-| Before committing | `simplify` on the diff |
-| Opening a PR | `code-review` on the PR, fix what it finds before asking for review |
-| App-wide audit | `audit-as-frontend-eng`, `audit-as-structural-eng`, `audit-as-a11y-eng` |
-| Scenario or API changes | `atc-audio`, `api-sync` |
+| When                               | Skills                                                                  |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| Writing or changing code in `src/` | `code-quality`, `clean-code`, `vercel-react-best-practices`             |
+| Refactoring existing code          | `refactor-safely`, then `code-quality`                                  |
+| Designing a new feature or slice   | `architecture` (FSD placement, data flow)                               |
+| Writing tests                      | `test-quality`                                                          |
+| Before committing                  | `simplify` on the diff                                                  |
+| Opening a PR                       | `code-review` on the PR, fix what it finds before asking for review     |
+| App-wide audit                     | `audit-as-frontend-eng`, `audit-as-structural-eng`, `audit-as-a11y-eng` |
+| Scenario or API changes            | `atc-audio`, `api-sync`                                                 |
 
 The audit-suite lenses were written for another repository layout: apply their checklists to
 this one.

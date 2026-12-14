@@ -1,6 +1,9 @@
+import type { BriefingWind } from '@/entities/scenario'
 import type { PatternVisualDto } from '@/shared/api'
 
+import { getRunwayHeading } from '../../lib/wind/get-runway-heading'
 import { AircraftMarker } from './aircraft-marker'
+import { WindSock } from './wind-sock'
 
 type PatternPosition = PatternVisualDto['position']
 
@@ -8,6 +11,7 @@ type PatternDiagramProps = {
   side: 'left' | 'right'
   position: PatternPosition
   runway: string
+  wind?: BriefingWind
 }
 
 // Left-hand circuit drawn north-up with the landing direction to the north; right-hand is mirrored.
@@ -25,11 +29,16 @@ const LEGS: Record<PatternPosition, { x: number; y: number; heading: number }> =
 }
 const CIRCUIT = 'M250 70 V52 Q250 40 238 40 H122 Q110 40 110 52 V248 Q110 260 122 260 H238 Q250 260 250 248 V234'
 const ARROWS = ['M176 36 L168 40 L176 44', 'M106 146 L110 154 L114 146', 'M184 256 L192 260 L184 264']
+// Inside the circuit next to the runway, a sock length clear of it (left-hand; mirrored for right-hand).
+const WIND_SOCK = { x: 212, y: 150 }
 
-export const PatternDiagram = ({ side, position, runway }: PatternDiagramProps) => {
+export const PatternDiagram = ({ side, position, runway, wind }: PatternDiagramProps) => {
   const mirror = side === 'right' ? `translate(${RUNWAY_X * 2} 0) scale(-1 1)` : undefined
   const spot = LEGS[position]
   const viewBox = side === 'left' ? '90 0 180 276' : '230 0 180 276'
+  // The diagram has the landing direction up, so the wind turns with the runway.
+  const windSockX = side === 'left' ? WIND_SOCK.x : RUNWAY_X * 2 - WIND_SOCK.x
+  const windFrom = wind && wind.direction - getRunwayHeading(runway)
 
   return (
     <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-sky-950/40">
@@ -58,6 +67,9 @@ export const PatternDiagram = ({ side, position, runway }: PatternDiagramProps) 
         <text x={RUNWAY_X} y="226" textAnchor="middle" className="fill-white text-[7px] font-bold">
           {runway}
         </text>
+        {wind && windFrom !== undefined && (
+          <WindSock x={windSockX} y={WIND_SOCK.y} wind={wind} windFrom={windFrom} size={26} />
+        )}
         <g transform={mirror}>
           <AircraftMarker spot={spot} size={24} />
         </g>

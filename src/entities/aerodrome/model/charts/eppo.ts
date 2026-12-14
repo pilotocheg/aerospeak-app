@@ -241,4 +241,9 @@ export const eppoChart: AerodromeChartData = {
       heading: 197,
     },
   },
+  // 260 m north of the runway midpoint, so the sock clears the runway whatever the wind, unverified.
+  windSock: {
+    x: -511,
+    y: -728,
+  },
 }

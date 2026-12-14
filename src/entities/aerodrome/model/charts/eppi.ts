@@ -125,4 +125,10 @@ export const eppiChart: AerodromeChartData = {
       heading: 126,
     },
   },
+  // 250 m west of the runway, three quarters of the way to the runway 21 end, clear of the runway,
+  // Delta and the west apron whatever the wind, unverified.
+  windSock: {
+    x: 100,
+    y: -969,
+  },
 }

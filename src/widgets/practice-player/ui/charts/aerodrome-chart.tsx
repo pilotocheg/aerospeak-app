@@ -1,25 +1,28 @@
 import { getAerodromeChart, getChartSpot, getChartUnit } from '@/entities/aerodrome'
+import type { BriefingWind } from '@/entities/scenario'
 
 import { getSpotCaption } from '../../lib/get-spot-caption'
 import { AircraftMarker } from './aircraft-marker'
 import { ChartFallback } from './chart-fallback'
 import { ChartLegend } from './chart-legend'
 import { TaxiwayLabel } from './taxiway-label'
+import { WindSock } from './wind-sock'
 
 type AerodromeChartProps = {
   airport?: string
   position?: string
+  wind?: BriefingWind
 }
 
 /** Simplified north-up airport diagram with the aircraft at the briefing position. */
-export const AerodromeChart = ({ airport, position }: AerodromeChartProps) => {
+export const AerodromeChart = ({ airport, position, wind }: AerodromeChartProps) => {
   const chart = getAerodromeChart(airport)
 
   if (!chart) {
     return <ChartFallback title={airport} caption={position} />
   }
 
-  const { icao, name, viewBox, runway, taxiways, taxiwayLabels, aprons, buildings } = chart
+  const { icao, name, viewBox, runway, taxiways, taxiwayLabels, aprons, buildings, windSock } = chart
   const { d: runwayOutline, centerline, designators } = runway
   const spot = getChartSpot(chart, position)
   const { unit } = getChartUnit(viewBox)
@@ -71,6 +74,9 @@ export const AerodromeChart = ({ airport, position }: AerodromeChartProps) => {
             <TaxiwayLabel key={label.ref} label={label} unit={unit} />
           ))}
         </g>
+        {windSock && wind && (
+          <WindSock x={windSock.x} y={windSock.y} wind={wind} windFrom={wind.direction} size={unit * 5} />
+        )}
         {spot && <AircraftMarker spot={spot} size={unit * 4} />}
       </svg>
 
