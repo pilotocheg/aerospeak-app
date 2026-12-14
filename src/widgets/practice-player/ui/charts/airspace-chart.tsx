@@ -1,6 +1,7 @@
-import { getAirspaceChart, getAirspaceSpot, getChartUnit } from '@/entities/aerodrome'
-import type { AirspaceVisualDto } from '@/shared/api'
+import { getAirspaceChart, getChartUnit } from '@/entities/aerodrome'
+import type { AirspaceVisualDto, OverheadVisualDto } from '@/shared/api'
 
+import { getAirspaceAircraft } from '../../lib/get-airspace-aircraft'
 import { getSpotCaption } from '../../lib/get-spot-caption'
 import { AircraftMarker } from './aircraft-marker'
 import { ChartFallback } from './chart-fallback'
@@ -10,24 +11,21 @@ import { VfrPointMarker } from './vfr-point-marker'
 
 type AirspaceChartProps = {
   airport?: string
-  point: string
-  direction: AirspaceVisualDto['direction']
+  visual: AirspaceVisualDto | OverheadVisualDto
 }
 
 const SCALE_BAR_M = 5000
 
-/** Simplified north-up VFR operations chart with the aircraft over a VFR reporting point. */
-export const AirspaceChart = ({ airport, point, direction }: AirspaceChartProps) => {
+/** Simplified north-up VFR operations chart with the aircraft over a VFR reporting point or the aerodrome. */
+export const AirspaceChart = ({ airport, visual }: AirspaceChartProps) => {
   const chart = getAirspaceChart(airport)
-  const caption = `${direction === 'inbound' ? 'Inbound' : 'Outbound'} · ${point}`
+  const { caption, spot, activePointKey } = getAirspaceAircraft(chart, visual)
 
   if (!chart) {
     return <ChartFallback title={airport} caption={caption} />
   }
 
   const { icao, name, viewBox, runway, areas, routes, towns, points } = chart
-  const spot = getAirspaceSpot(chart, point, direction)
-  const activePointKey = point.trim().toLowerCase()
   const { minX, minY, height, unit } = getChartUnit(viewBox)
   const scaleBar = { x: minX + unit * 3, y: minY + height - unit * 4 }
 

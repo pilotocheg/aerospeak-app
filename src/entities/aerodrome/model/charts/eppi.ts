@@ -50,7 +50,29 @@ export const eppiChart: AerodromeChartData = {
     'M905 -1230 L848 -1200',
     'M966 -1166 L916 -1154',
   ],
-  taxiwayLabels: [],
+  // Taxiway names from the team (2026-12-13), OSM has no taxiway refs here; unverified against the AIP.
+  taxiwayLabels: [
+    {
+      ref: 'A',
+      x: -103,
+      y: 817,
+    },
+    {
+      ref: 'B',
+      x: -64,
+      y: 531,
+    },
+    {
+      ref: 'C',
+      x: 85,
+      y: 250,
+    },
+    {
+      ref: 'D',
+      x: 412,
+      y: -400,
+    },
+  ],
   aprons: [
     'M-248 -12 L-282 35 L-445 -68 L-746 -271 L-763 -271 L-770 -264 L-778 -251 L-803 -268 L-739 -337 L-248 -12 Z',
     'M55 153 L210 -4 L181 -31 L-48 197 L-12 219 L400 503 L395 518 L327 518 L328 570 L495 569 L509 529 L507 455 L55 153 Z',
@@ -63,16 +85,44 @@ export const eppiChart: AerodromeChartData = {
       y: 270,
       heading: 0,
     },
-    // Placed by hand at the taxiway joining the runway 03 threshold in OSM, unverified.
+    // At the end of Delta by the runway 03 threshold, across the runway like every hold short, unverified.
     'holding point runway 03': {
-      x: -660,
+      x: -663,
       y: 720,
-      heading: 345,
+      heading: 305,
+    },
+    // On Charlie east of the runway (Charlie crosses the middle of it), facing the runway, unverified.
+    'holding point charlie': {
+      x: -181,
+      y: 72,
+      heading: 304,
     },
     'holding point runway 21': {
       x: 790,
       y: -1242,
-      heading: 304,
+      heading: 305,
+    },
+    // Lined up: on the centerline 30 m inside each runway end of the OSM centerline, unverified.
+    'lined up runway 03': {
+      x: -641,
+      y: 517,
+      heading: 35,
+    },
+    'lined up runway 21': {
+      x: 608,
+      y: -1256,
+      heading: 215,
+    },
+    // After vacating: runway 21 at its end via Bravo, runway 03 at its end via Delta, unverified.
+    'taxiway bravo': {
+      x: -430,
+      y: 538,
+      heading: 93,
+    },
+    'taxiway delta': {
+      x: 852,
+      y: -1198,
+      heading: 126,
     },
   },
 }

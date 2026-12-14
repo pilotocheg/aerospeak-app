@@ -190,7 +190,7 @@ export const eppoChart: AerodromeChartData = {
     'holding point runway 28': {
       x: 557,
       y: -14,
-      heading: 340,
+      heading: 17,
     },
     // Runway 10 spots are placed by hand from the OSM geometry (taxiway D2 at the threshold), unverified.
     'taxiway delta 2': {
@@ -201,7 +201,7 @@ export const eppoChart: AerodromeChartData = {
     'holding point runway 10': {
       x: -1765,
       y: -765,
-      heading: 20,
+      heading: 17,
     },
     'final runway 10': {
       x: -2050,
@@ -222,6 +222,23 @@ export const eppoChart: AerodromeChartData = {
       x: 122,
       y: -256,
       heading: 287,
+    },
+    // Lined up: on the centerline 30 m inside each runway end of the OSM centerline, unverified.
+    'lined up runway 10': {
+      x: -1688,
+      y: -825,
+      heading: 107,
+    },
+    'lined up runway 28': {
+      x: 510,
+      y: -134,
+      heading: 287,
+    },
+    // After vacating: on Bravo, south of the runway (Bravo is the exit for both runways).
+    'taxiway bravo': {
+      x: -185,
+      y: -215,
+      heading: 197,
     },
   },
 }
