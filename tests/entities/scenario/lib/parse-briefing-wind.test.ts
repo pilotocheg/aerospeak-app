@@ -11,6 +11,10 @@ describe('parseBriefingWind', () => {
     expect(parseBriefingWind('090° 5 kt')).toEqual({ direction: 90, speed: 5 })
   })
 
+  it('takes the mean speed of a gusting wind', () => {
+    expect(parseBriefingWind('270° 10G20 kt')).toEqual({ direction: 270, speed: 10 })
+  })
+
   it('is undefined without a wind value', () => {
     expect(parseBriefingWind(undefined)).toBeUndefined()
   })

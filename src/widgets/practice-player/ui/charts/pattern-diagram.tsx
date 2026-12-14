@@ -29,8 +29,9 @@ const LEGS: Record<PatternPosition, { x: number; y: number; heading: number }> =
 }
 const CIRCUIT = 'M250 70 V52 Q250 40 238 40 H122 Q110 40 110 52 V248 Q110 260 122 260 H238 Q250 260 250 248 V234'
 const ARROWS = ['M176 36 L168 40 L176 44', 'M106 146 L110 154 L114 146', 'M184 256 L192 260 L184 264']
-// Inside the circuit next to the runway, a sock length clear of it (left-hand; mirrored for right-hand).
-const WIND_SOCK = { x: 212, y: 150 }
+// Inside the circuit next to the runway, a sock length clear of it and of the overhead and final
+// aircraft (left-hand; mirrored for right-hand).
+const WIND_SOCK = { x: 212, y: 190 }
 
 export const PatternDiagram = ({ side, position, runway, wind }: PatternDiagramProps) => {
   const mirror = side === 'right' ? `translate(${RUNWAY_X * 2} 0) scale(-1 1)` : undefined
