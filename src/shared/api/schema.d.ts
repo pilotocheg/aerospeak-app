@@ -260,6 +260,15 @@ export interface components {
             /** @enum {string} */
             direction: "inbound" | "outbound";
         };
+        OverheadVisualDto: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "overhead";
+            /** @description Aircraft heading over the aerodrome on its airspace chart, degrees, 360 = north */
+            heading: number;
+        };
         GroundVisualDto: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -295,7 +304,7 @@ export interface components {
             criticalElements?: string[];
             phraseologyReferenceId?: string;
             /** @description UI metadata, does not affect scoring. Without it the practice screen shows the aerodrome ground chart at the briefing Position. */
-            visual?: components["schemas"]["TextVisualDto"] | components["schemas"]["PatternVisualDto"] | components["schemas"]["AirspaceVisualDto"] | components["schemas"]["GroundVisualDto"];
+            visual?: components["schemas"]["TextVisualDto"] | components["schemas"]["PatternVisualDto"] | components["schemas"]["AirspaceVisualDto"] | components["schemas"]["OverheadVisualDto"] | components["schemas"]["GroundVisualDto"];
         };
         ScenarioDto: {
             id: string;

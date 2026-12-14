@@ -13,7 +13,7 @@ type StepVisualProps = {
 
 /**
  * The picture above the controls: drill item, or where the aircraft is: in the aerodrome airspace
- * (VFR chart), in the circuit (circuit diagram) or on the ground (aerodrome chart at the step's or
+ * (VFR chart, over a VFR point or over the aerodrome), in the circuit (circuit diagram) or on the ground (aerodrome chart at the step's or
  * the briefing position).
  */
 export const StepVisual = ({ scenario, step }: StepVisualProps) => {
@@ -26,8 +26,8 @@ export const StepVisual = ({ scenario, step }: StepVisualProps) => {
   if (visual?.kind === 'pattern') {
     return <PatternDiagram side={visual.side} position={visual.position} runway={visual.runway} />
   }
-  if (visual?.kind === 'airspace') {
-    return <AirspaceChart airport={airport} point={visual.point} direction={visual.direction} />
+  if (visual?.kind === 'airspace' || visual?.kind === 'overhead') {
+    return <AirspaceChart airport={airport} visual={visual} />
   }
   if (airport) {
     // On the ground: where the step puts the aircraft (e.g. lined up), else the briefing position.

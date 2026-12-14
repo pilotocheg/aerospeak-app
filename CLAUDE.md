@@ -62,7 +62,8 @@ VFR — Uncontrolled, VFR — Controlled, IFR (soon); every pack must be in exac
 section (`npm run content:check`). A step's optional `visual` comes from the backend and
 follows where the aircraft is: `{ kind: 'text', text, caption? }` (drills),
 `{ kind: 'airspace', point, direction }` (aerodrome airspace: VFR chart from the AIP, data in
-`src/entities/aerodrome/model/airspace/`), `{ kind: 'pattern', side, position, runway }`
+`src/entities/aerodrome/model/airspace/`), `{ kind: 'overhead', heading }` (the same chart with the
+aircraft over the aerodrome, for positions off it), `{ kind: 'pattern', side, position, runway }`
 (in, joining or leaving the circuit), `{ kind: 'ground', position }` (on the ground after moving
 from the briefing position, e.g. `Lined up runway 28`: a spot in `src/entities/aerodrome/model/charts/`,
 checked by `content:check`). Without `visual` the aircraft is on the ground at the briefing
