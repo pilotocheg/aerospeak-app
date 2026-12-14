@@ -13,8 +13,8 @@ type StepVisualProps = {
 
 /**
  * The picture above the controls: drill item, or where the aircraft is: in the aerodrome airspace
- * (VFR chart, over a VFR point or over the aerodrome), in the circuit (circuit diagram) or on the ground (aerodrome chart at the step's or
- * the briefing position).
+ * (VFR chart, over a VFR point or over the aerodrome), in the circuit (circuit diagram) or on the
+ * ground (aerodrome chart at the step's or the briefing position).
  */
 export const StepVisual = ({ scenario, step }: StepVisualProps) => {
   const { visual } = step
