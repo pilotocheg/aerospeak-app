@@ -66,16 +66,16 @@ export const PatternDiagram = ({ side, position, runway, wind }: PatternDiagramP
           className="fill-slate-800 stroke-slate-300"
           strokeWidth="0.8"
         />
-        <path d={`M${RUNWAY_X} 80 V224`} className="stroke-slate-100" strokeWidth="1" strokeDasharray="6 5" />
-        <text x={RUNWAY_X} y="226" textAnchor="middle" className="fill-white text-[7px] font-bold">
+        <path d={`M${RUNWAY_X} 90 V214`} className="stroke-slate-100" strokeWidth="1" strokeDasharray="6 5" />
+        <text x={RUNWAY_X} y="229" textAnchor="middle" className="fill-white text-[7px] font-bold">
           {runway}
         </text>
         {reciprocalRunway && (
           // The far end, upside down as painted on the runway: it reads from the opposite approach.
           <text
             x={RUNWAY_X}
-            y="78"
-            transform={`rotate(180 ${RUNWAY_X} 78)`}
+            y="75"
+            transform={`rotate(180 ${RUNWAY_X} 75)`}
             textAnchor="middle"
             className="fill-white text-[7px] font-bold"
           >
