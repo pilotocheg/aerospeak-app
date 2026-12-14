@@ -1,6 +1,7 @@
 import type { BriefingWind } from '@/entities/scenario'
 import type { PatternVisualDto } from '@/shared/api'
 
+import { getReciprocalRunway } from '../../lib/runway/get-reciprocal-runway'
 import { getRunwayHeading } from '../../lib/wind/get-runway-heading'
 import { AircraftMarker } from './aircraft-marker'
 import { WindSock } from './wind-sock'
@@ -40,6 +41,7 @@ export const PatternDiagram = ({ side, position, runway, wind }: PatternDiagramP
   // The diagram has the landing direction up, so the wind turns with the runway.
   const windSockX = side === 'left' ? WIND_SOCK.x : RUNWAY_X * 2 - WIND_SOCK.x
   const windFrom = wind && wind.direction - getRunwayHeading(runway)
+  const reciprocalRunway = getReciprocalRunway(runway)
 
   return (
     <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-sky-950/40">
@@ -68,6 +70,18 @@ export const PatternDiagram = ({ side, position, runway, wind }: PatternDiagramP
         <text x={RUNWAY_X} y="226" textAnchor="middle" className="fill-white text-[7px] font-bold">
           {runway}
         </text>
+        {reciprocalRunway && (
+          // The far end, upside down as painted on the runway: it reads from the opposite approach.
+          <text
+            x={RUNWAY_X}
+            y="78"
+            transform={`rotate(180 ${RUNWAY_X} 78)`}
+            textAnchor="middle"
+            className="fill-white text-[7px] font-bold"
+          >
+            {reciprocalRunway}
+          </text>
+        )}
         {wind && windFrom !== undefined && (
           <WindSock x={windSockX} y={WIND_SOCK.y} wind={wind} windFrom={windFrom} size={26} />
         )}
