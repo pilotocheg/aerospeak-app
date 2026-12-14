@@ -66,7 +66,7 @@ export const PatternDiagram = ({ side, position, runway, wind }: PatternDiagramP
           className="fill-slate-800 stroke-slate-300"
           strokeWidth="0.8"
         />
-        <path d={`M${RUNWAY_X} 90 V214`} className="stroke-slate-100" strokeWidth="1" strokeDasharray="6 5" />
+        <path d={`M${RUNWAY_X} 83 V221`} className="stroke-slate-100" strokeWidth="1" strokeDasharray="6 5" />
         <text x={RUNWAY_X} y="229" textAnchor="middle" className="fill-white text-[7px] font-bold">
           {runway}
         </text>
